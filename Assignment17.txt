@@ -1,0 +1,104 @@
+Part A: Theory Questions
+1.	What is a functional interface in Java? Give two examples.
+*A functional interface is an interface that has exactly one abstract method.
+* It can have default and static methods, but only one abstract method is allowed.
+             EXAMPLE:
+                      Predicate<Integer>          
+                      Function<String, Integer>   
+2.	Explain the difference between Predicate and Function interfaces.
+
+3.	What is the purpose of the Supplier interface? Provide an example.
+*Supplier<T> generates or supplies a value without taking any input.
+            EXAMPLE:
+                       Supplier<Double> randomValue = () -> Math.random();
+                       System.out.println(randomValue.get());
+
+4. How do BiFunction and BiConsumer differ from each other?
+5. Why are functional interfaces important in lambda expressions?
+     *Lambda expressions can directly implement functional interfaces.
+     *They allow concise code, avoiding boilerplate anonymous classes.
+     *Functional interfaces are the backbone of Java Streams and functional programming.
+
+Part B: Output-Based Questions
+6. What will be the output of the following code?
+Predicate<Integer> check = n -> n > 10;
+System.out.println(check.test(15));
+System.out.println(check.test(8));
+true
+false
+7. Predict the output:
+Function<Integer, Integer> square = n -> n * n;
+System.out.println(square.apply(4));
+System.out.println(square.apply(7));
+16
+49
+
+Part C: Coding Questions
+8. Write a Java program using Predicate to filter even numbers from a list?
+ import java.util.*;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+public class PredicateExample {
+    public static void main(String[] args) {
+        List<Integer> numbers = Arrays.asList(5, 8, 10, 13, 16, 21);
+        Predicate<Integer> isEven = n -> n % 2 == 0;
+        List<Integer> evenNumbers = numbers.stream()
+                                           .filter(isEven)
+                                           .collect(Collectors.toList());
+        System.out.println("Even numbers: " + evenNumbers);
+    }
+}
+9. Write a Java program using Function to convert a list of strings into their lengths?
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+public class FunctionExample {
+    public static void main(String[] args) {
+        List<String> words = Arrays.asList("Java", "Lambda", "n8n", "Functional");
+        Function<String, Integer> lengthFunc = String::length;
+        List<Integer> lengths = words.stream()
+                                     .map(lengthFunc)
+                                     .collect(Collectors.toList());
+        System.out.println("Lengths: " + lengths);
+    }
+}
+10. Write a Java program using Supplier to generate 5 random numbers and display them?
+import java.util.function.Supplier;
+import java.util.stream.IntStream;
+public class SupplierExample {
+    public static void main(String[] args) {
+        Supplier<Double> randomSupplier = Math::random;
+        System.out.println("Random numbers:");
+        IntStream.range(0, 5)
+                 .mapToObj(i -> randomSupplier.get())
+                 .forEach(System.out::println);
+    }
+}
+ 
+11. Write a Java program using BiConsumer to print student names with their marks.
+import java.util.*;
+import java.util.function.BiConsumer;
+public class BiConsumerExample {
+    public static void main(String[] args) {
+        Map<String, Integer> students = new HashMap<>();
+        students.put("Alice", 85);
+        students.put("Bob", 92);
+        students.put("Charlie", 78);
+        BiConsumer<String, Integer> printStudent = (name, marks) ->
+            System.out.println(name + " scored " + marks);
+        students.forEach(printStudent);
+    }
+}
+
+12. Write a Java program using BiFunction to add two integers and return the result?
+import java.util.function.BiFunction;
+public class BiFunctionExample {
+    public static void main(String[] args) {
+        BiFunction<Integer, Integer, Integer> add = (a, b) -> a + b;
+        int sum1 = add.apply(10, 20);
+        int sum2 = add.apply(7, 15);
+        System.out.println("10 + 20 = " + sum1);
+        System.out.println("7 + 15 = " + sum2);
+    }
+}
+
